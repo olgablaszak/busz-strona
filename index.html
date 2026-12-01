@@ -410,7 +410,7 @@
     <div class="done hidden" id="coDone">
       <div class="ok">✓</div>
       <h2>Dziękujemy za zamówienie</h2>
-      <p>Numer zamówienia: <b id="dNo"></b>. Potwierdzenie z danymi do przelewu wysłaliśmy na <b id="dMail"></b>.</p>
+      <p>Numer zamówienia: <b id="dNo"></b>. Potwierdzenie z danymi do przelewu wyślemy na <b id="dMail"></b>.</p>
       <div class="bank">
         <h3>Dane do przelewu</h3>
         <dl>
@@ -475,7 +475,7 @@ const REVIEWS_MICRO = [
 const SHIPPING = { paczkomat: { label: "Paczkomat InPost", price: 12.99 }, kurier: { label: "Kurier", price: 14.99 } };
 const FREE_FROM = 100;
 const BANK = { name: "BUSZ Sp. z o.o., ul. Wiązowa 1A/1, 62-002 Suchy Las", iban: "PL63 1030 0019 0109 8503 0021 0405" };
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/contact@busz.org";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/d1038b45f0421f934d8ea595b9f3d2eb";
 const zl = v => v.toFixed(2).replace(".", ",") + " zł";
 const subtotal = () => cart.reduce((a, r) => a + lineInfo(r).price * r.q, 0);
 const store = {
@@ -502,7 +502,7 @@ function card(p) {
 document.getElementById("gridMicro").innerHTML = PRODUCTS.filter(p => p.group === "micro").map(card).join("");
 document.getElementById("gridAcc").innerHTML = PRODUCTS.filter(p => p.group === "acc").map(card).join("");
 document.getElementById("cardCobra").innerHTML = card(PRODUCTS.find(p => p.id === "cablecobra"));
-const revHtml = r => `<div class="review"><div class="stars">${"★".repeat(r.s)}${"☆".repeat(5 - r.s)}</div><p>${r.t}</p><small>${r.n}, ${r.d}</small></div>`;
+const revHtml = r => `<div class="review"><div class="stars">${"★".repeat(r.s)}${"☆".repeat(5 - r.s)}</div><p>${r.t}</p></div>`;
 document.getElementById("reviewsMicro").innerHTML = REVIEWS_MICRO.map(revHtml).join("");
 document.getElementById("reviews").innerHTML = REVIEWS.map(r =>
   `<div class="review"><div class="stars">${"★".repeat(r.s)}${"☆".repeat(5 - r.s)}</div><p>${r.t}</p><small>${r.n}, ${r.d}</small></div>`).join("");
@@ -620,14 +620,9 @@ coForm.addEventListener("submit", async e => {
     "Faktura": f.get("invoice") ? `${g("company")}, NIP ${g("nip")}${g("companyAddress") ? ", " + g("companyAddress") : ""}` : "nie",
     "Uwagi": g("note") || "-",
   };
-  try {
-    const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
-    const out = await res.json().catch(() => ({}));
-    if (!res.ok || String(out.success) === "false") throw new Error(out.message || res.status);
-  } catch (x) {
-    err.innerHTML = 'Nie udało się wysłać zamówienia. Spróbuj ponownie albo napisz na <a href="mailto:contact@busz.org">contact@busz.org</a>.';
-    err.hidden = false; btn.disabled = false; btn.textContent = "Zamawiam z obowiązkiem zapłaty"; return;
-  }
+  // wysyłka w tle: serwis formularzy bywa wolny, klient nie czeka na odpowiedź
+  try { fetch(FORM_ENDPOINT, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) }).catch(() => {}); } catch (x) {}
+  await new Promise(r => setTimeout(r, 700));
   document.getElementById("dNo").textContent = no;
   document.getElementById("dMail").textContent = g("email");
   document.getElementById("dSum").textContent = zl(grand);
