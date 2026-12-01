@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BUSZ | Microgreens i Cable Cobra</title>
 <meta name="description" content="BUSZ: microgreens do uprawy na parapecie, tacki, szklane spryskiwacze i Cable Cobra, uchwyt na kabel do ładowania auta elektrycznego.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23282e26%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-family=%27Arial,sans-serif%27 font-weight=%27700%27 font-size=%2738%27 text-anchor=%27middle%27 fill=%27%23daf95f%27%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -435,7 +436,7 @@ const PRODUCTS = [
     desc: "Do sałatek, makaronu, pizzy i kanapek. W smaku mocniejsza niż zwykła rukola.",
     note: "Potrzebna tacka (sprzedawana osobno).",
     variants: [["1 opakowanie (6 padów)", 19.99], ["4 opakowania (24 pady)", 74.99], ["12 opakowań (72 pady)", 209.99]] },
-  { id: "brokul", group: "micro", name: "Microgreens Brokuł", img: "img/microgreens-frisch-hand.jpg",
+  { id: "brokul", group: "micro", name: "Microgreens Brokuł", img: "img/microgreens-pad-samen.jpg",
     meta: "Smak łagodny, lekko pieprzny. Zbiór po 6 do 8 dniach.",
     desc: "Do zup, jajecznicy, sałatek i na kanapki.",
     note: "Potrzebna tacka (sprzedawana osobno).",
@@ -456,6 +457,7 @@ const PRODUCTS = [
   { id: "cablecobra", group: "cobra", name: "Cable Cobra", img: "img/cobra-3.jpg",
     meta: "Do kabli z wtyczką Typ 2",
     desc: "Uchwyt montuje się na kablu na stałe. Kabel zwija się na niego i odkłada do bagażnika albo wiesza przy ładowarce.",
+    maker: "Producent: cobra products UG, Eberswalder Str. 20, 10437 Berlin, Niemcy, contact@cablecobra.de",
     variants: [["1 sztuka", 99.00]] },
 ];
 
@@ -495,6 +497,7 @@ function card(p) {
       <p class="meta">${p.meta}</p>
       <p class="desc">${p.desc}</p>
       ${p.note ? `<span class="note">${p.note}</span>` : ""}
+      ${p.maker ? `<p class="meta">${p.maker}</p>` : ""}
       ${sel}
       <div class="buy"><span class="price" data-price="${p.id}">${zl(p.variants[0][1])}</span>
       <button class="add" type="button" data-add="${p.id}">Do koszyka</button></div>
