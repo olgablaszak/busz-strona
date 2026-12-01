@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUSZ | Microgreens i Cable Cobra</title>
+<meta name="description" content="BUSZ: microgreens do uprawy na parapecie, tacki, szklane spryskiwacze i Cable Cobra, uchwyt na kabel do ładowania auta elektrycznego.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --forest: #282e26;
+    --moss: #3a4436;
+    --lime: #daf95f;
+    --lime-soft: #eefbb8;
+    --cream: #f0efe6;
+    --paper: #ffffff;
+    --muted: #5f645b;
+    --line: #d1d0c3;
+    --star: #c9a227;
+    --radius: 14px;
+    --max: 1180px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "DM Sans", system-ui, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.55; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: "DM Sans", system-ui, sans-serif; font-weight: 700; line-height: 1.2; margin: 0 0 .5em; letter-spacing: -.01em; }
+  h2 { font-size: clamp(26px, 3vw, 32px); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 700; color: var(--moss); margin: 0 0 10px; }
+
+  /* pasek */
+  .topbar { background: var(--ink); color: var(--cream); font-size: 14px; }
+  .topbar .wrap { display: flex; gap: 28px; justify-content: center; padding: 8px 20px; flex-wrap: wrap; }
+  header.nav { position: sticky; top: 0; z-index: 20; background: var(--forest); color: var(--cream); }
+  header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { font-family: "DM Sans", system-ui, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: .04em; color: var(--cream); text-decoration: none; }
+  header.nav a:has(.logo) { text-decoration: none; }
+  header.nav nav { display: flex; gap: 26px; align-items: center; }
+  header.nav nav a { text-decoration: none; font-weight: 500; font-size: 15px; }
+  header.nav nav a:hover { color: var(--lime); }
+  .cart-btn { background: var(--lime); color: var(--ink); border: 0; border-radius: 999px; padding: 9px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+  @media (max-width: 720px) { header.nav nav a.hide-sm { display: none; } }
+
+  /* hero */
+  .hero { background: var(--forest); color: var(--cream); padding: 64px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(32px, 4.5vw, 48px); }
+  .hero p.lead { font-size: 19px; max-width: 34em; color: #e4e3d8; }
+  .hero .eyebrow { color: var(--lime); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .btn { display: inline-block; text-decoration: none; border-radius: 999px; padding: 13px 24px; font-weight: 700; border: 2px solid var(--lime); }
+  .btn.primary { background: var(--lime); color: var(--ink); }
+  .btn.ghost { color: var(--lime); }
+  .hero-img { display: block; }
+  .hero-img img { border-radius: 8px; aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+
+  /* zalety */
+  .perks { background: var(--ink); color: var(--cream); }
+  .perks .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 26px 20px; }
+  .perks b { color: var(--lime); display: block; margin-bottom: 2px; }
+  .perks span { font-size: 14px; color: #cfcfc4; }
+  @media (max-width: 860px) { .perks .wrap { grid-template-columns: 1fr 1fr; } }
+
+  section.block { padding: 72px 0; }
+  .section-head { max-width: 46em; margin-bottom: 34px; }
+  .section-head p { color: var(--muted); font-size: 17px; margin: 0; }
+
+  /* produkty */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--paper); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); }
+  .card img { aspect-ratio: 1/1; object-fit: cover; width: 100%; background: #e9e8de; }
+  .card .body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card h3 { font-size: 22px; margin: 0; }
+  .card .meta { font-size: 14px; color: var(--muted); margin: 0; }
+  .card p.desc { margin: 0; font-size: 15px; }
+  .card .note { font-size: 13px; color: var(--moss); background: var(--lime-soft); border-radius: 8px; padding: 6px 10px; }
+  .card select { font: inherit; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .card .buy { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px; }
+  .price { font-size: 22px; font-weight: 700; }
+  .add { background: var(--forest); color: var(--cream); border: 0; border-radius: 999px; padding: 11px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+  .add:hover { background: var(--ink); }
+
+  /* jak to dziala */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: k; }
+  .steps div { background: var(--paper); border-radius: var(--radius); padding: 22px; border: 1px solid var(--line); }
+  .steps div::before { counter-increment: k; content: counter(k); display: grid; margin-bottom: 12px !important; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--lime); font-weight: 700; margin-bottom: 10px; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+  /* cable cobra */
+  .cobra { background: var(--forest); color: var(--cream); }
+  .cobra .eyebrow { color: var(--lime); }
+  .cobra .section-head p { color: #d8d7cc; }
+  .cobra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .cobra-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cobra-gallery img { border-radius: 12px; aspect-ratio: 1/1; object-fit: cover; width: 100%; }
+  .cobra-gallery img:first-child { grid-column: 1 / -1; }
+  .cobra ul { padding-left: 20px; margin: 0 0 20px; }
+  .cobra li { margin-bottom: 8px; }
+  .cobra .card { color: var(--ink); }
+  #cardCobra .card img { aspect-ratio: 16/9; }
+  @media (max-width: 860px) { .cobra-grid { grid-template-columns: 1fr; } }
+
+  /* opinie */
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+  @media (max-width: 860px) { .reviews { grid-template-columns: 1fr; } }
+  .review { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 18px; }
+  .review .stars { color: var(--lime); letter-spacing: 2px; }
+  .review p { margin: 8px 0 10px; }
+  .review small { color: #bdbcb0; }
+  .source { font-size: 13px; color: #bdbcb0; margin-top: 14px; }
+  .reviews.light .review { background: var(--paper); border-color: var(--line); }
+  .reviews.light .review .stars { color: var(--moss); }
+  .reviews.light .review small, .source.dark { color: var(--muted); }
+
+  /* firma */
+  .company { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .company .box { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .company h3 { font-size: 20px; }
+  @media (max-width: 860px) { .company { grid-template-columns: 1fr; } }
+  footer { background: var(--ink); color: #cfcfc4; padding: 34px 0; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer .logo { font-size: 24px; }
+
+  /* koszyk */
+  .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
+  .drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(440px, 100%); background: var(--cream); z-index: 41; transform: translateX(100%); transition: transform .25s; display: flex; flex-direction: column; }
+  body.open .drawer-bg { opacity: 1; pointer-events: auto; }
+  body.open .drawer { transform: none; }
+  .drawer header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; background: var(--forest); color: var(--cream); }
+  .drawer header button { background: none; border: 0; color: var(--cream); font-size: 26px; cursor: pointer; }
+  .drawer .items { padding: 14px 20px; overflow: auto; flex: 1; }
+  .line { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .line .qty { display: flex; align-items: center; gap: 8px; }
+  .line .qty button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; font-weight: 700; }
+  .drawer form { padding: 16px 20px 22px; border-top: 1px solid var(--line); display: grid; gap: 9px; background: var(--paper); }
+  .drawer input, .drawer textarea { font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 8px; width: 100%; }
+  .drawer .total { display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; }
+  .drawer .hint { font-size: 13px; color: var(--muted); margin: 0; }
+  .drawer .send { background: var(--forest); color: var(--cream); border: 0; border-radius: 999px; padding: 13px; font: inherit; font-weight: 700; cursor: pointer; }
+  .empty { color: var(--muted); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--cream); padding: 12px 18px; border-radius: 999px; opacity: 0; transition: .2s; z-index: 50; }
+  .toast.show { opacity: 1; transform: translateX(-50%); }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>Wysyłka z Polski</span>
+  <span>14 dni na zwrot</span>
+  <span>contact@busz.org</span>
+</div></div>
+
+<header class="nav"><div class="wrap">
+  <a href="#"><span class="logo">BUSZ</span></a>
+  <nav>
+    <a class="hide-sm" href="#microgreens">Microgreens</a>
+    <a class="hide-sm" href="#cable-cobra">Cable Cobra</a>
+    <a class="hide-sm" href="#o-nas">Kontakt</a>
+    <button class="cart-btn" id="openCart" type="button">Koszyk (<span id="cartCount">0</span>)</button>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Microgreens do uprawy w domu</h1>
+    <p class="lead">Pady nasienne z rukolą, brokułem i rzeżuchą. Wkładasz je do tacki, podlewasz i po około tygodniu zbierasz. W sklepie jest też Cable Cobra, uchwyt na kabel do ładowania auta elektrycznego.</p>
+    <div class="btns">
+      <a class="btn primary" href="#microgreens">Microgreens</a>
+      <a class="btn ghost" href="#cable-cobra">Cable Cobra</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="img/microgreens-frisch-hand.jpg" alt="Świeże microgreens trzymane w dłoni">
+  </div>
+</div></section>
+
+<div class="perks"><div class="wrap">
+  <div><b>Zbiór po 6 do 8 dniach</b><span>od pierwszego podlania</span></div>
+  <div><b>6 padów w opakowaniu</b><span>jeden pad na jedną porcję</span></div>
+  <div><b>Tacka na wiele razy</b><span>po zbiorze wystarczy ją umyć</span></div>
+  <div><b>Wysyłka z Polski</b><span>BUSZ Sp. z o.o., Suchy Las</span></div>
+</div></div>
+
+<section class="block" id="microgreens"><div class="wrap">
+  <div class="section-head">
+    <h2>Microgreens</h2>
+    <p>W opakowaniu jest 6 padów nasiennych. Do uprawy potrzebna jest tacka (osobno), do podlewania przyda się spryskiwacz.</p>
+  </div>
+  <div class="grid" id="gridMicro"></div>
+</div></section>
+
+<section class="block" style="padding-top:0"><div class="wrap">
+  <div class="section-head">
+    <h2>Jak uprawiać</h2>
+  </div>
+  <div class="steps">
+    <div>Włóż pady do tacki. Tacka ma 6 przegródek, po jednej na pad.</div>
+    <div>Wlej szklankę wody i postaw tackę w jasnym miejscu, najlepiej na parapecie.</div>
+    <div>Codziennie spryskaj pady wodą.</div>
+    <div>Po 6 do 8 dniach zetnij nożyczkami tyle, ile potrzebujesz.</div>
+  </div>
+  <h3 style="margin-top:48px;font-size:26px">Opinie</h3>
+  <div class="reviews light" id="reviewsMicro"></div>
+  <p class="source dark">Opinie klientów berlingreen.com, przetłumaczone z niemieckiego.</p>
+</div></section>
+
+<section class="block" style="padding-top:0"><div class="wrap">
+  <div class="section-head">
+    <h2>Akcesoria</h2>
+  </div>
+  <div class="grid" id="gridAcc"></div>
+</div></section>
+
+<section class="block cobra" id="cable-cobra"><div class="wrap">
+  <div class="section-head">
+    <h2>Cable Cobra</h2>
+    <p>Uchwyt na kabel do ładowania auta elektrycznego. Kabel zwija się na uchwyt, więc nie leży na ziemi i się nie plącze.</p>
+  </div>
+  <div class="cobra-grid">
+    <div class="cobra-gallery">
+      <img src="img/cobra-5.jpg" alt="Cable Cobra na kablu ładowarki przy aucie elektrycznym">
+      <img src="img/cobra-3.jpg" alt="Cable Cobra z bliska">
+      <img src="img/cobra-2.jpg" alt="Podłączanie kabla z Cable Cobra">
+    </div>
+    <div>
+      <ul>
+        <li>Kabel nie leży na ziemi, więc nie brudzi rąk ani bagażnika.</li>
+        <li>Kabel jest płasko zwinięty i łatwo go schować.</li>
+        <li>Pasuje do wszystkich kabli Mode 3 z wtyczką Typ 2.</li>
+        <li>Metal malowany proszkowo i tworzywo odporne na UV, produkcja w UE.</li>
+        <li>Montaż kluczem imbusowym z zestawu, demontaż bez śladów na kablu.</li>
+      </ul>
+      <div id="cardCobra"></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:56px;font-size:26px">Opinie</h3>
+  <div class="reviews" id="reviews"></div>
+  <p class="source">Opinie klientów sklepu cablecobra.de, przetłumaczone z niemieckiego.</p>
+</div></section>
+
+<section class="block" id="o-nas"><div class="wrap">
+  <div class="section-head">
+    <h2>Kontakt</h2>
+  </div>
+  <div class="company">
+    <div class="box">
+      <h3>Dane firmy</h3>
+      <p>BUSZ Sp. z o.o.<br>ul. Wiązowa 1A/1, 62-002 Suchy Las<br>NIP 9721351496, REGON 528264635<br>KRS 0001098137</p>
+      <p>E-mail: <a href="mailto:contact@busz.org">contact@busz.org</a></p>
+    </div>
+    <div class="box">
+      <h3>Zamówienia i zwroty</h3>
+      <p>Zamówienie składasz przez koszyk. Odpowiadamy mailem z potwierdzeniem, kosztem dostawy i danymi do płatności.</p>
+      <p>Wysyłamy z magazynu w Polsce. Jako konsument masz 14 dni na odstąpienie od umowy bez podania przyczyny. Reklamacje rozpatrujemy w ciągu 14 dni.</p>
+      <p>Szczegóły: <a href="regulamin.html">regulamin sklepu</a> i <a href="polityka-prywatnosci.html">polityka prywatności</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span class="logo">BUSZ</span>
+  <span>© 2026 BUSZ Sp. z o.o., Suchy Las</span>
+  <span><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Polityka prywatności</a> · <a href="mailto:contact@busz.org">contact@busz.org</a></span>
+</div></footer>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" aria-label="Koszyk">
+  <header><b>Twój koszyk</b><button type="button" id="closeCart" aria-label="Zamknij">×</button></header>
+  <div class="items" id="items"></div>
+  <form id="orderForm">
+    <div class="total"><span>Razem (bez dostawy)</span><span id="total">0,00 zł</span></div>
+    <input required name="name" placeholder="Imię i nazwisko" autocomplete="name">
+    <input required name="email" type="email" placeholder="E-mail" autocomplete="email">
+    <input name="phone" placeholder="Telefon" autocomplete="tel">
+    <textarea required name="address" rows="2" placeholder="Adres dostawy" autocomplete="street-address"></textarea>
+    <textarea name="note" rows="2" placeholder="Uwagi (np. dane do faktury)"></textarea>
+    <button class="send" type="submit">Wyślij zamówienie</button>
+    <p class="hint">Po kliknięciu otworzy się Twoja poczta z gotowym zamówieniem do BUSZ. Odpowiemy z potwierdzeniem i kosztem dostawy. Składając zamówienie, akceptujesz <a href="regulamin.html">regulamin</a>.</p>
+  </form>
+</aside>
+<div class="toast" id="toast">Dodano do koszyka</div>
+
+<script>
+const PRODUCTS = [
+  { id: "rukola", group: "micro", name: "Microgreens Rukola", img: "img/microgreens-pad-gewachsen.jpg",
+    meta: "Smak pikantny, lekko orzechowy. Zbiór po 6 do 8 dniach.",
+    desc: "Do sałatek, makaronu, pizzy i kanapek. W smaku mocniejsza niż zwykła rukola.",
+    note: "Potrzebna tacka (sprzedawana osobno).",
+    variants: [["1 opakowanie (6 padów)", 19.99], ["4 opakowania (24 pady)", 74.99], ["12 opakowań (72 pady)", 209.99]] },
+  { id: "brokul", group: "micro", name: "Microgreens Brokuł", img: "img/microgreens-frisch-hand.jpg",
+    meta: "Smak łagodny, lekko pieprzny. Zbiór po 6 do 8 dniach.",
+    desc: "Do zup, jajecznicy, sałatek i na kanapki.",
+    note: "Potrzebna tacka (sprzedawana osobno).",
+    variants: [["1 opakowanie (6 padów)", 19.99], ["4 opakowania (24 pady)", 74.99], ["12 opakowań (72 pady)", 209.99]] },
+  { id: "rzezucha", group: "micro", name: "Microgreens Rzeżucha", img: "img/microgreens-brot-radieschen.jpg",
+    meta: "Smak ostry. Zbiór po 6 do 8 dniach.",
+    desc: "Do pieczywa z twarożkiem, zup, ziemniaków i sałatek.",
+    note: "Potrzebna tacka (sprzedawana osobno).",
+    variants: [["1 opakowanie (6 padów)", 19.99], ["4 opakowania (24 pady)", 74.99], ["12 opakowań (72 pady)", 209.99]] },
+  { id: "tacka", group: "acc", name: "Tacka do microgreens", img: "img/microgreens-einsatz-1.jpg",
+    meta: "6 przegródek, wielokrotnego użytku",
+    desc: "Na każdy pad jest osobna przegródka. Po zbiorze tackę myje się i używa ponownie. Z dwiema tackami można siać na zmianę.",
+    variants: [["1 tacka", 9.99], ["2 tacki", 18.99]] },
+  { id: "spryskiwacz", group: "acc", name: "Szklany spryskiwacz 100 ml", img: "img/spruehflasche-hand.jpg",
+    meta: "Brązowe szkło, 100 ml",
+    desc: "Rozpyla wodę drobną mgiełką, dzięki czemu pady się nie zalewają. Butelka z brązowego szkła, łatwa do umycia.",
+    variants: [["1 sztuka", 4.99]] },
+  { id: "cablecobra", group: "cobra", name: "Cable Cobra", img: "img/cobra-3.jpg",
+    meta: "Do kabli z wtyczką Typ 2",
+    desc: "Uchwyt montuje się na kablu na stałe. Kabel zwija się na niego i odkłada do bagażnika albo wiesza przy ładowarce.",
+    variants: [["1 sztuka", 99.00]] },
+];
+
+const REVIEWS = [
+  { n: "Martina", d: "18.11.2026", s: 5, t: "Łatwy w użyciu, kabel się nie brudzi i nikt się już o niego nie potyka." },
+  { n: "Thomas J.", d: "04.11.2026", s: 5, t: "Świetne wykonanie i prosty montaż. Kabel jest porządnie zwinięty i nie leży na ziemi w błocie. Mogę tylko gorąco polecić." },
+  { n: "Matthias", d: "25.10.2026", s: 5, t: "Do mojego dość sztywnego kabla od BMW uchwyt jest idealny. Montaż bardzo prosty. Nie dokręciłem go do końca, żeby móc go trochę przesuwać, zależnie od tego, jak kabel jest wpięty w ładowarkę. Moi znajomi też już go mają." },
+  { n: "Rene D.", d: "18.10.2026", s: 5, t: "Rewelacyjny produkt. Kabel jest czysty i nie leży w brudzie. Latem miałem całe auto pełne mrówek, które wchodziły po kablu. Teraz wszystko w porządku." },
+  { n: "Michael", d: "25.10.2026", s: 5, t: "Świetny sposób, żeby kabel był czysty i uporządkowany. Proste wzornictwo, w zestawie gumki do mocowania kabla w aucie. Polecam każdemu." },
+  { n: "Jannik", d: "25.10.2026", s: 5, t: "Prosty, ale skuteczny. Kabel wożę w przednim bagażniku i czasem się przesuwa, wtedy gumka potrafi puścić i trzeba go zwinąć od nowa. Ale jak na tę cenę, bardzo solidna rzecz." },
+];
+
+const REVIEWS_MICRO = [
+  { n: "Jörg B.", d: "04.11.2023", s: 5, t: "Świetne microgreens, zbierać można już po 5 dniach. Bardzo dobre te cztery odmiany." },
+  { n: "Sandra S.", d: "14.11.2023", s: 5, t: "Imponujące efekty już po kilku dniach, a wysyłka była błyskawiczna." },
+  { n: "Vanessa E.", d: "21.11.2023", s: 5, t: "Fajny system, porcja dokładnie taka, jak trzeba." },
+  { n: "Heidemarie R.", d: "26.01.2025", s: 5, t: "Nie sądziłam, że to tak dobrze działa. Świetny produkt i bardzo miła obsługa." },
+  { n: "Anonim", d: "16.07.2023", s: 5, t: "Rośnie i smakuje super." },
+];
+const zl = v => v.toFixed(2).replace(".", ",") + " zł";
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem("busz-cart") || "[]"); } catch (e) { return []; } },
+  set(c) { try { localStorage.setItem("busz-cart", JSON.stringify(c)); } catch (e) {} }
+};
+let cart = store.get();
+
+function card(p) {
+  const opts = p.variants.map((v, i) => `<option value="${i}">${v[0]} · ${zl(v[1])}</option>`).join("");
+  const sel = p.variants.length > 1 ? `<select aria-label="Wariant ${p.name}" data-id="${p.id}">${opts}</select>` : "";
+  return `<article class="card">
+    <img src="${p.img}" alt="${p.name}" loading="lazy">
+    <div class="body">
+      <h3>${p.name}</h3>
+      <p class="meta">${p.meta}</p>
+      <p class="desc">${p.desc}</p>
+      ${p.note ? `<span class="note">${p.note}</span>` : ""}
+      ${sel}
+      <div class="buy"><span class="price" data-price="${p.id}">${zl(p.variants[0][1])}</span>
+      <button class="add" type="button" data-add="${p.id}">Do koszyka</button></div>
+    </div></article>`;
+}
+document.getElementById("gridMicro").innerHTML = PRODUCTS.filter(p => p.group === "micro").map(card).join("");
+document.getElementById("gridAcc").innerHTML = PRODUCTS.filter(p => p.group === "acc").map(card).join("");
+document.getElementById("cardCobra").innerHTML = card(PRODUCTS.find(p => p.id === "cablecobra"));
+const revHtml = r => `<div class="review"><div class="stars">${"★".repeat(r.s)}${"☆".repeat(5 - r.s)}</div><p>${r.t}</p><small>${r.n}, ${r.d}</small></div>`;
+document.getElementById("reviewsMicro").innerHTML = REVIEWS_MICRO.map(revHtml).join("");
+document.getElementById("reviews").innerHTML = REVIEWS.map(r =>
+  `<div class="review"><div class="stars">${"★".repeat(r.s)}${"☆".repeat(5 - r.s)}</div><p>${r.t}</p><small>${r.n}, ${r.d}</small></div>`).join("");
+
+document.addEventListener("change", e => {
+  const s = e.target.closest("select[data-id]"); if (!s) return;
+  const p = PRODUCTS.find(x => x.id === s.dataset.id);
+  document.querySelector(`[data-price="${p.id}"]`).textContent = zl(p.variants[+s.value][1]);
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const p = PRODUCTS.find(x => x.id === b.dataset.add);
+  const s = document.querySelector(`select[data-id="${p.id}"]`);
+  const vi = s ? +s.value : 0;
+  const key = p.id + ":" + vi;
+  const row = cart.find(r => r.key === key);
+  if (row) row.q++; else cart.push({ key, id: p.id, vi, q: 1 });
+  save(); toast();
+});
+
+function lineInfo(r) { const p = PRODUCTS.find(x => x.id === r.id); const v = p.variants[r.vi]; return { name: p.variants.length > 1 ? `${p.name}, ${v[0]}` : p.name, price: v[1] }; }
+function save() { cart = cart.filter(r => r.q > 0); store.set(cart); render(); }
+function render() {
+  document.getElementById("cartCount").textContent = cart.reduce((a, r) => a + r.q, 0);
+  const box = document.getElementById("items");
+  if (!cart.length) { box.innerHTML = '<p class="empty">Koszyk jest pusty.</p>'; }
+  else box.innerHTML = cart.map((r, i) => { const l = lineInfo(r); return `<div class="line"><div>${l.name}<br><small>${zl(l.price)} / szt.</small></div>
+    <div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Mniej">−</button><b>${r.q}</b><button type="button" data-q="${i}" data-d="1" aria-label="Więcej">+</button></div></div>`; }).join("");
+  document.getElementById("total").textContent = zl(cart.reduce((a, r) => a + lineInfo(r).price * r.q, 0));
+}
+document.getElementById("items").addEventListener("click", e => {
+  const b = e.target.closest("[data-q]"); if (!b) return;
+  cart[+b.dataset.q].q += +b.dataset.d; save();
+});
+const open = () => document.body.classList.add("open"), close = () => document.body.classList.remove("open");
+document.getElementById("openCart").onclick = open;
+document.getElementById("closeCart").onclick = close;
+document.getElementById("drawerBg").onclick = close;
+function toast() { const t = document.getElementById("toast"); t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1400); }
+
+document.getElementById("orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!cart.length) { alert("Koszyk jest pusty."); return; }
+  const f = new FormData(e.target);
+  const lines = cart.map(r => { const l = lineInfo(r); return `- ${l.name}: ${r.q} x ${zl(l.price)} = ${zl(l.price * r.q)}`; }).join("\n");
+  const sum = zl(cart.reduce((a, r) => a + lineInfo(r).price * r.q, 0));
+  const body = `Dzień dobry,\n\nchcę zamówić:\n${lines}\n\nRazem (bez dostawy): ${sum}\n\nImię i nazwisko: ${f.get("name")}\nE-mail: ${f.get("email")}\nTelefon: ${f.get("phone") || "-"}\nAdres dostawy: ${f.get("address")}\nUwagi: ${f.get("note") || "-"}\n`;
+  location.href = "mailto:contact@busz.org?subject=" + encodeURIComponent("Zamówienie ze strony BUSZ") + "&body=" + encodeURIComponent(body);
+});
+render();
+</script>
+</body>
+</html>
